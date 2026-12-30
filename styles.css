@@ -45,9 +45,17 @@ main {
 }
 
 .logo {
+  container-type: inline-size;
   max-width: 60rem;
   margin: 0 auto;
   padding: 0 2rem;
+}
+
+.logo img {
+  filter:
+    drop-shadow(0 0 0.4cqi var(--pink))
+    drop-shadow(0 0 1.2cqi var(--pink))
+    drop-shadow(0 0 4cqi var(--pink));
 }
 
 .logo h1 {
@@ -60,6 +68,8 @@ main {
 }
 
 .logo p {
+  /* without it, this glow stains the letters of the name pink */
+  mix-blend-mode: screen;
   display: flex;
   justify-content: end;
   /* 1.67%: 1rem at the largest size. 6.5%: the "r" ends at the leg of the Y */
