@@ -5,7 +5,7 @@
 Static HTML, CSS and JavaScript. The files in the repository are the files the browser receives.
 
 - **No framework, library or build step.** It is one page with little state. What it needs, the browser already has.
-- **No third-party requests.** Fonts and images are served from `assets/`. A font file goes in together with its license.
+- **No third-party requests.** Fonts and images are served from `assets/`. Fonts and icons go in together with their licenses.
 
 ## Files
 
