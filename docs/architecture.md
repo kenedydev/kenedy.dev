@@ -5,7 +5,7 @@
 Static HTML, CSS and JavaScript. The files in the repository are the files the browser receives.
 
 - **No framework, library or build step.** It is one page with little state. What it needs, the browser already has.
-- **No third-party requests.** Fonts and images are served from `assets/`. A font file goes in together with its license.
+- **No third-party requests.** Fonts and images are served from `assets/`. Fonts and icons go in together with their licenses.
 
 ## Files
 
@@ -15,9 +15,21 @@ Static HTML, CSS and JavaScript. The files in the repository are the files the b
 | `styles.css` | Appearance and layout |
 | `*.js` | Behavior, one file per independent part of the page |
 | `assets/` | Fonts, images and icons |
+| `tools/` | Scripts that generate files of `assets/`, and what they read. Run by hand, not published on the site |
 | `CNAME` | Custom domain, read by GitHub Pages |
 | `_config.yml` | What GitHub Pages must not publish |
 | `docs/` | Documentation, not published on the site |
+
+## Logo
+
+"KENEDY" and "a developer" are one SVG each, with the outlines of the letters taken from their fonts. To generate them again:
+
+```
+uv run tools/logo.py
+```
+
+- **Not text in those fonts**, because the page would have to download them before showing the name, and the browser does not give out the outlines, which the entrance animation follows.
+- **Not a single SVG**, so that the CSS can size and place each one without knowing the drawing.
 
 ## Publishing
 
