@@ -69,7 +69,7 @@ body {
   container-type: inline-size;
   align-self: center;
   width: 100%;
-  max-width: 60rem;
+  max-width: 64rem;
 }
 
 .logo__role {
@@ -77,8 +77,8 @@ body {
   mix-blend-mode: screen;
   /* chosen by eye, the "e" gets about one fifth of the height of the name */
   width: 46.75%;
-  /* 1.67%: 1rem at the largest size. 6.5%: the "r" ends at the leg of the Y */
-  margin: 1.67% 6.5% 0 auto;
+  /* 1.56%: 1rem at the largest size. 6.5%: the "r" ends at the leg of the Y */
+  margin: 1.56% 6.5% 0 auto;
 }
 
 .logo__image {
@@ -91,7 +91,7 @@ body {
 }
 
 .about {
-  flex: 0 1 30rem;
+  flex: 0 1 32rem;
   margin-top: 2rem;
   padding: 1.5rem;
   border: 2px solid var(--border-color);
@@ -109,7 +109,7 @@ body {
 
 .links {
   display: flex;
-  flex: 0 1 30rem;
+  flex: 0 1 32rem;
   gap: 1rem;
   font-size: 1rem;
 
@@ -141,9 +141,10 @@ body {
   fill: currentColor;
 }
 
-@media (max-width: 58rem) {
+@media (max-width: 75rem) {
   .page {
     justify-content: center;
+    align-items: center;
 
     &::before {
       display: none;
@@ -152,6 +153,8 @@ body {
 
   .page__bottom {
     flex: none;
+    width: 100%;
+    max-width: 64rem;
     flex-direction: column;
     align-items: stretch;
   }
