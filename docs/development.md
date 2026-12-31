@@ -17,6 +17,7 @@ The repository is public, and so is its history. Nothing personal goes into code
 - Prefer what the browser already does: semantic HTML first, then CSS, and JavaScript only for what those two cannot do.
 - Do not split a function only to make it short. One linear, readable function is better than several that are called once.
 - Remove what is no longer used in the same change that stops using it.
+- CSS classes follow [BEM](https://en.bem.info/methodology/quick-start/). Rules stay flat; nesting is only for states, pseudo-elements and a media query that changes that block alone. A media query that changes the whole page appears once, at the end of the file.
 - Identifiers, file names, documentation and commits in English.
 
 ## File and directory names

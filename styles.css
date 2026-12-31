@@ -43,16 +43,26 @@ body {
   color: var(--text-color);
 }
 
-main {
+.page {
   display: flex;
   flex-direction: column;
   min-height: 100svh;
   padding: 2rem;
+
+  &::before {
+    content: "";
+    flex: 1 1 0px;
+  }
 }
 
-main::before {
-  content: "";
+.page__bottom {
+  display: flex;
+  /* the 0% of "flex: 1" would take the logo out of the center */
   flex: 1 1 0px;
+  flex-direction: row-reverse;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
 }
 
 .logo {
@@ -62,44 +72,26 @@ main::before {
   max-width: 60rem;
 }
 
-.logo img {
+.logo__name {
+  margin: 0;
+}
+
+.logo__role {
+  /* without it, this glow stains the letters of the name pink */
+  mix-blend-mode: screen;
+  /* chosen by eye, the "e" gets about one fifth of the height of the name */
+  width: 46.75%;
+  /* 1.67%: 1rem at the largest size. 6.5%: the "r" ends at the leg of the Y */
+  margin: 1.67% 6.5% 0 auto;
+}
+
+.logo__image {
+  display: block;
+  width: 100%;
   filter:
     drop-shadow(0 0 0.4cqi var(--pink))
     drop-shadow(0 0 1.2cqi var(--pink))
     drop-shadow(0 0 4cqi var(--pink));
-}
-
-.logo h1 {
-  margin: 0;
-}
-
-.logo h1 img {
-  display: block;
-  width: 100%;
-}
-
-.logo p {
-  /* without it, this glow stains the letters of the name pink */
-  mix-blend-mode: screen;
-  display: flex;
-  justify-content: end;
-  /* 1.67%: 1rem at the largest size. 6.5%: the "r" ends at the leg of the Y */
-  margin: 1.67% 6.5% 0 0;
-}
-
-.logo p img {
-  /* 50%: chosen by eye, the "e" gets about one fifth of the height of the name */
-  width: 50%;
-}
-
-.bottom {
-  display: flex;
-  /* the 0% of "flex: 1" would take the logo out of the center */
-  flex: 1 1 0px;
-  flex-direction: row-reverse;
-  align-items: end;
-  justify-content: space-between;
-  gap: 2rem;
 }
 
 .about {
@@ -111,14 +103,14 @@ main::before {
   line-height: 1.5;
 }
 
-.about h2 {
+.about__title {
   margin: 0 0 0.5rem;
   color: var(--pink);
   font-size: 1rem;
   font-weight: 400;
 }
 
-.about p {
+.about__text {
   margin: 0;
 }
 
@@ -127,9 +119,13 @@ main::before {
   flex: 0 1 30rem;
   gap: 1rem;
   font-size: 1rem;
+
+  @media (max-width: 30rem) {
+    flex-direction: column;
+  }
 }
 
-.links a {
+.links__item {
   display: flex;
   flex: 1;
   align-items: center;
@@ -139,29 +135,29 @@ main::before {
   border: 2px solid var(--border-color);
   color: var(--text-color);
   text-decoration: none;
+
+  &:hover {
+    background-color: var(--pink);
+    color: var(--background-color);
+  }
 }
 
-.links a:hover {
-  background-color: var(--pink);
-  color: var(--background-color);
-}
-
-.links svg {
+.links__icon {
   width: 1.25rem;
   height: 1.25rem;
   fill: currentColor;
 }
 
 @media (max-width: 58rem) {
-  main {
+  .page {
     justify-content: center;
+
+    &::before {
+      display: none;
+    }
   }
 
-  main::before {
-    display: none;
-  }
-
-  .bottom {
+  .page__bottom {
     flex: none;
     flex-direction: column;
     align-items: stretch;
@@ -170,11 +166,5 @@ main::before {
   .about,
   .links {
     flex: none;
-  }
-}
-
-@media (max-width: 30rem) {
-  .links {
-    flex-direction: column;
   }
 }
