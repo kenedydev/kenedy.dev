@@ -10,7 +10,7 @@
   --text-color: #ececf0;
   --border-color: color-mix(in srgb, var(--pink) 41%, transparent);
 
-  --grid-cell-size: 40px;
+  --grid-cell-size: 4rem;
   --grid-line-width: 2px;
   --grid-line-color: color-mix(in srgb, var(--pink) 3.75%, transparent);
 }
