@@ -95,7 +95,7 @@ body {
 }
 
 .about {
-  flex: 0 1 32rem;
+  width: 32rem;
   margin-top: 2rem;
   padding: 1.5rem;
   border: 2px solid var(--border-color);
@@ -113,9 +113,8 @@ body {
 
 .links {
   display: flex;
-  flex: 0 1 32rem;
+  width: 32rem;
   gap: 1rem;
-  font-size: 1rem;
 
   @media (max-width: 30rem) {
     flex-direction: column;
@@ -168,6 +167,6 @@ body {
 
   .about,
   .links {
-    flex: none;
+    width: auto;
   }
 }
