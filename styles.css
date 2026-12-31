@@ -8,6 +8,7 @@
   --pink: #ff0077;
   --background-color: #000;
   --text-color: #ececf0;
+  --logo-color: #fff0f8;
   --border-color: color-mix(in srgb, var(--pink) 32%, transparent);
 
   --grid-cell-size: 4rem;
@@ -128,10 +129,14 @@ body {
   border: 2px solid var(--border-color);
   color: var(--text-color);
   text-decoration: none;
+  /* without it, the glow jumps at the end of the transition on scaled screens */
+  will-change: filter;
+  transition: border-color 0.2s, color 0.2s, filter 0.2s;
 
   &:hover {
-    background-color: var(--pink);
-    color: var(--background-color);
+    border-color: var(--pink);
+    color: var(--logo-color);
+    filter: drop-shadow(0 0 0.25rem var(--pink));
   }
 }
 
