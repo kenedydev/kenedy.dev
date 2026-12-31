@@ -5,10 +5,10 @@
 }
 
 :root {
-  --pink: #ff007a;
+  --pink: #ff0077;
   --background-color: #000;
   --text-color: #ececf0;
-  --border-color: color-mix(in srgb, var(--pink) 41%, transparent);
+  --border-color: color-mix(in srgb, var(--pink) 32%, transparent);
 
   --grid-cell-size: 4rem;
   --grid-line-width: 2px;
